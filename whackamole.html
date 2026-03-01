@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+~``<!DOCTYPE html>
 <html>
 <head>
     <title>Whack-a-Mole</title>
@@ -47,14 +47,21 @@
     }
 
     function countdown() {
-        // Decrease the remaining time
+        setTimeout(()=>{timeRemaining -= 1;}, 1000); //reduce time after 1 second so we keep the 3 first
+         //reduce current time 
+        
+        $("#countdown").text(timeRemaining); //set countdown div text 
 
-        // Continue the countdown if there is still time;
-        // otherwise, start the game when the time is up
+        if(timeRemaining > 0)
+            setTimeout(countdown, 1000); //call countdown again after 1 second 
+        else 
+            $("#countdown").text("Start");//when timer ends, show Start
     }
 
     $(function() {
         // Start the countdown screen
+        countdown();
+        
     });
     </script>
 
