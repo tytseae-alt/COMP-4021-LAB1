@@ -35,7 +35,10 @@
     }
 
     function startGame() {
+        setTimeout(()=>{$("html").fadeOut("Slow",()=>{$("html").hide()})}, 3050); //timeout the fadeout hiding countdown screen
+        //$("html").fadeOut("Slow", ()=>{$("html").css("display","none")}); //this is just hide() function 
         // Hide the countdown timer
+
 
         // Show the mole the first time
 
@@ -61,6 +64,7 @@
     $(function() {
         // Start the countdown screen
         setTimeout(countdown, 1000);
+        startGame();
         
     });
     </script>
