@@ -47,7 +47,7 @@
     }
 
     function countdown() {
-        setTimeout(()=>{timeRemaining -= 1;}, 1000); //reduce time after 1 second so we keep the 3 first
+        timeRemaining -= 1;
          //reduce current time 
         
         $("#countdown").text(timeRemaining); //set countdown div text 
@@ -60,7 +60,7 @@
 
     $(function() {
         // Start the countdown screen
-        countdown();
+        setTimeout(countdown, 1000);
         
     });
     </script>
