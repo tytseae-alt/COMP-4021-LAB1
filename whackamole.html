@@ -116,10 +116,22 @@
 
     /* - Set the style of the holes */
     .hole {
+    display: grid;
+    float: left;
+    width: 26vmin;
+    height: 26vmin;
+    border: 2vmin solid green;
+    background-color: black;
+    border-radius: 50%;
+    box-sizing: border-box; /* calculate width and height include border width */
+    margin: 2vmin;
     }
 
     /* - Set the style of the mole image */
     #mole {
+        width: 21vmin;
+        height: 21vmin;
+        place-self: center;
     }
     </style>
 </head>
