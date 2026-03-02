@@ -20,6 +20,21 @@ function getRandomInt(min, max) { //refined randomInt function
 
     function hideMole() {
         // Change the life and the colour of the holes
+        life--; 
+        switch (life){
+            case 2:
+                $(".hole").css("border-color","yellow");
+                break;
+            case 1:
+                $(".hole").css("border-color","red");
+                break;
+            default:
+                $("#gameover").fadeIn(400,()=>{});
+                break;
+        }
+        
+
+
 
         // If the game is over show the game over screen
 
@@ -44,7 +59,7 @@ function getRandomInt(min, max) { //refined randomInt function
     }
 
     function startGame() {
-        $("#countdown").fadeOut("Slow",()=>{$("#countdown").hide()}); //fadeout hiding countdown screen
+        $("#countdown").fadeOut("slow",()=>{$("#countdown").hide()}); //fadeout hiding countdown screen
         //$("html").fadeOut("Slow", ()=>{$("html").css("display","none")}); //this is just hide() function 
         // Hide the countdown timer
 
@@ -56,6 +71,8 @@ function getRandomInt(min, max) { //refined randomInt function
         $("#mole").on("click", function() {
             clearTimeout(hideMoleTimeout);
             $("#mole").hide();//use hide instead of hidemole to avoid extra timer
+            timeToShowMole -= 100;
+            timeToHideMole -= 100;
             setTimeout(showMole, 2000);
 
         });
