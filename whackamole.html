@@ -35,12 +35,13 @@
     }
 
     function startGame() {
-        setTimeout(()=>{$("#countdown").fadeOut("Slow",()=>{$("#countdown").hide()})}, 3050); //timeout the fadeout hiding countdown screen
+        $("#countdown").fadeOut("Slow",()=>{$("#countdown").hide()}); //fadeout hiding countdown screen
         //$("html").fadeOut("Slow", ()=>{$("html").css("display","none")}); //this is just hide() function 
         // Hide the countdown timer
 
 
         // Show the mole the first time
+        setTimeout(showMole,timeToShowMole);
 
         // Set up the click handler of the mole
         // - Clear the previous timeout
@@ -50,8 +51,8 @@
     }
 
     function countdown() {
-        timeRemaining -= 1;
-         //reduce current time 
+        timeRemaining-=1;
+         //reduce current time per 1 second
         
         $("#countdown").text(timeRemaining); //set countdown div text 
 
@@ -63,9 +64,7 @@
 
     $(function() {
         // Start the countdown screen
-        setTimeout(countdown, 1000);
-        startGame();
-        
+        setTimeout(countdown, 1000);         
     });
     </script>
 
