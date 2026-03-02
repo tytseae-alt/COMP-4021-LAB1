@@ -12,10 +12,12 @@
     let hideMoleTimeout;            // Timeout id for hiding the mole
 
     let life = 3;                   // The player's life
-    function getRandomArbitrary(min, max) {
-        return Math.random() * (max - min) + min;
-    }
-    
+function getRandomInt(min, max) { //refined randomInt function
+  const minCeiled = Math.ceil(min);
+  const maxFloored = Math.floor(max);
+  return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled); 
+}
+
     function hideMole() {
         // Change the life and the colour of the holes
 
@@ -30,8 +32,11 @@
     function showMole() {
         // Find the target div randomly and move the mole
         // to that div
-
+        let holeIndex = getRandomArbitrary(0, 8); 
         // Show the mole
+        console.log(holeIndex);
+        let div = $(".hole").eq(holeIndex);//get the corresponding hole div 
+        $("#mole").appendTo(div);
         $("#mole").show();
 
         // Hide the mole later
