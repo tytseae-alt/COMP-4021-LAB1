@@ -32,7 +32,7 @@ function getRandomInt(min, max) { //refined randomInt function
     function showMole() {
         // Find the target div randomly and move the mole
         // to that div
-        let holeIndex = getRandomArbitrary(0, 8); 
+        let holeIndex = getRandomInt(0, 8); 
         // Show the mole
         console.log(holeIndex);
         let div = $(".hole").eq(holeIndex);//get the corresponding hole div 
@@ -52,6 +52,10 @@ function getRandomInt(min, max) { //refined randomInt function
         setTimeout(showMole,timeToShowMole);
 
         // Set up the click handler of the mole
+        $("#mole").on("click", function() {
+            hideMole();
+            setTimeout(showMole, 2000);
+        });
         // - Clear the previous timeout
         // - Hide the mole
         // - Adjust the mole time
