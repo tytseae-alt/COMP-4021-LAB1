@@ -12,7 +12,10 @@
     let hideMoleTimeout;            // Timeout id for hiding the mole
 
     let life = 3;                   // The player's life
-
+    function getRandomArbitrary(min, max) {
+        return Math.random() * (max - min) + min;
+    }
+    
     function hideMole() {
         // Change the life and the colour of the holes
 
