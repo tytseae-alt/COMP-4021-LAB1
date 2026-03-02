@@ -27,6 +27,7 @@ function getRandomInt(min, max) { //refined randomInt function
         $("#mole").hide();
 
         // Show the mole later again
+        setTimeout(showMole, timeToShowMole);
     }
 
     function showMole() {
@@ -38,7 +39,7 @@ function getRandomInt(min, max) { //refined randomInt function
         let div = $(".hole").eq(holeIndex);//get the corresponding hole div 
         $("#mole").appendTo(div);
         $("#mole").show();
-
+        setTimeout(hideMole, timeToHideMole);
         // Hide the mole later
     }
 
