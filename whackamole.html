@@ -39,7 +39,7 @@ function getRandomInt(min, max) { //refined randomInt function
         let div = $(".hole").eq(holeIndex);//get the corresponding hole div 
         $("#mole").appendTo(div);
         $("#mole").show();
-        setTimeout(hideMole, timeToHideMole);
+        hideMoleTimeout = setTimeout(hideMole, timeToHideMole);
         // Hide the mole later
     }
 
@@ -54,8 +54,10 @@ function getRandomInt(min, max) { //refined randomInt function
 
         // Set up the click handler of the mole
         $("#mole").on("click", function() {
-            hideMole();
+            clearTimeout(hideMoleTimeout);
+            $("#mole").hide();//use hide instead of hidemole to avoid extra timer
             setTimeout(showMole, 2000);
+
         });
         // - Clear the previous timeout
         // - Hide the mole
